@@ -36,3 +36,6 @@ site/
 # Temporary data
 *.tmp
 *.bak
+
+# Local documents (not for the public repo)
+/Documents/
