@@ -115,7 +115,8 @@ The workflow:
 11. Select the final model.
 12. Optimize the probability threshold using training cross-validation predictions.
 13. Evaluate once on the held-out test set.
-14. Save the complete fitted pipeline and metadata.
+14. Check the model with diagnostic plots (learning curve and residuals).
+15. Save the complete fitted pipeline and metadata.
 
 ## Candidate-model comparison
 
@@ -163,6 +164,19 @@ Final held-out test performance:
 The test-AUC 95% bootstrap interval is approximately **70.95% to 81.47%**.
 
 The optimized threshold was chosen by maximizing F1 on training cross-validation out-of-fold predictions. It should not be described as a clinical cutoff.
+
+## Model diagnostics
+
+Section 10 of the modelling notebook checks whether the model is doing well, using training data and cross-validation only.
+
+![Learning curves for Logistic Regression and ExtraTrees](notebooks/OSMI_Analysis_Results/model_learning_curve.png)
+
+- **Learning curve:** Logistic Regression scores an AUC of 0.81 on training folds and 0.77 on validation folds, so it overfits little. ExtraTrees scores 0.94 and 0.78, so it overfits much more for almost no gain. More data of the same kind would probably help only a little.
+
+![Binned residuals and predicted probabilities](notebooks/OSMI_Analysis_Results/model_residual_diagnostics.png)
+
+- **Residuals:** all 10 probability groups lie within the range expected by chance, so there is no visible systematic error.
+- **Predicted probabilities:** the two groups overlap clearly, and mistakes concentrate near the 0.425 cut-off.
 
 ## Saved artefacts
 
